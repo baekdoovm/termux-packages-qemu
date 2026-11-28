@@ -9,11 +9,23 @@ jobs:
 
       - name: 디스크 확보
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+
+      - name: builder 경로 준비
+        run: |
+          sudo mkdir -p /home/builder
+          sudo chown -R $USER:$USER /home/builder
+          echo "HOME_BUILDER=/home/builder" >> $GITHUB_ENV
+
+      - name: 환경 설치
+        run: |
+          sudo ./scripts/setup-ubuntu.sh
+          sudo ./scripts/setup-android-sdk.sh
+          sudo chown -R $USER:$USER /home/builder
 
       - name: 빌드
         run: |
-          ./scripts/run-docker.sh ./build-package.sh -a aarch64 qemu-system-x86-64
+          ./build-package.sh -a aarch64 qemu-system-x86-64
 
       - uses: actions/upload-artifact@v4
         with:
