@@ -1,0 +1,2 @@
+- name: NDK 확인
+  run: docker run --rm ghcr.io/termux/package-builder ls /home/builder/lib
